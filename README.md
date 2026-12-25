@@ -5,6 +5,21 @@ Due eroi e sedici mondi, dalle aule universitarie al ciber-ateneo: livelli di co
 un boss per mondo, poteri da sbloccare, prove a tempo e un villaggio di personaggi che cercano
 oggetti rotti in tre pezzi.
 
+### ▶ [Gioca subito nel browser](https://davideginna.github.io/laurea-quest/) · 🎬 [Guarda il video](docs/media/laurea-quest-promo.mp4)
+
+| | |
+|---|---|
+| ![Corsa al tramonto fra piattaforme e pipistrelli](docs/media/corsa.gif) | ![Nuotata nell'abisso marino](docs/media/abisso.gif) |
+| ![Battaglia con il Generale Orsacchiotto](docs/media/boss.gif) | ![Il villaggio in festa](docs/media/villaggio.gif) |
+
+| Mappa dei mondi | Missioni |
+|---|---|
+| ![Mappa dei sedici mondi](docs/media/mappa.png) | ![Oggetti da ricomporre](docs/media/missioni.png) |
+| **Villaggio** | **Prove a tempo** |
+| ![Personaggi del villaggio](docs/media/villaggio.png) | ![Prove a tempo con medaglie](docs/media/prove.png) |
+
+> **Lavori in corso.** I mondi 1, 6, 7, 8, 9, 10 e 12 sono completi; negli altri mancano ancora dei livelli.
+
 ## Giocare online
 
 <https://davideginna.github.io/laurea-quest/>, da PC, telefono o tablet. Ogni `push` su `main` prova il gioco e, se i test

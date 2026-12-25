@@ -17,18 +17,29 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  pubblica:
+  # Le prove dei livelli sono lunghe: i file di test si dividono fra macchine che lavorano insieme.
+  prova:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    strategy:
+      matrix:
+        parte: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm test
+      - run: node --test --test-shard=${{ matrix.parte }}/8
+
+  pubblica:
+    needs: prova
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
       # Si pubblicano solo i file che servono per giocare, gli stessi di tools/server.js.
       - name: Prepara i file del gioco
         run: |
