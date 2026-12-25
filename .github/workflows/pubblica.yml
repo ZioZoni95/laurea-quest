@@ -1,0 +1,42 @@
+# Prova il gioco e, se i test passano, lo pubblica su GitHub Pages.
+name: Prova e pubblica
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Una pubblicazione alla volta: quella in corso finisce, poi parte la più recente.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      # Si pubblicano solo i file che servono per giocare, gli stessi di tools/server.js.
+      - name: Prepara i file del gioco
+        run: |
+          mkdir sito
+          cp -r index.html styles.css manifest.webmanifest src assets sito/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sito
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,1652 @@
+{
+  "acrobat": {
+    "src": "assets/acrobat.png",
+    "w": 110,
+    "h": 136
+  },
+  "alien": {
+    "src": "assets/alien.png",
+    "w": 86,
+    "h": 114
+  },
+  "armadillo": {
+    "src": "assets/armadillo.png",
+    "w": 120,
+    "h": 76
+  },
+  "backpack": {
+    "src": "assets/backpack.png",
+    "w": 104,
+    "h": 108
+  },
+  "ballSeal": {
+    "src": "assets/ballSeal.png",
+    "w": 108,
+    "h": 142
+  },
+  "balloonMonkey": {
+    "src": "assets/balloonMonkey.png",
+    "w": 104,
+    "h": 146
+  },
+  "bat": {
+    "src": "assets/bat.png",
+    "w": 117,
+    "h": 57
+  },
+  "bg-abisso": {
+    "src": "assets/bg-abisso.png",
+    "w": 1920,
+    "h": 540
+  },
+  "bg-aperitivo": {
+    "src": "assets/bg-aperitivo.png",
+    "w": 1920,
+    "h": 540
+  },
+  "bg-arcobaleno": {
+    "src": "assets/bg-arcobaleno.png",
+    "w": 1920,
+    "h": 540
+  },
+  "bg-biblioteca": {
+    "src": "assets/bg-biblioteca.png",
+    "w": 1920,
+    "h": 540
+  },
+  "bg-campus": {
+    "src": "assets/bg-campus.png",
+    "w": 1920,
+    "h": 540
+  },
+  "bg-ciber": {
+    "src": "assets/bg-ciber.png",
+    "w": 1920,
+    "h": 540
+  },
+  "bg-circo": {
+    "src": "assets/bg-circo.png",
+    "w": 1920,
+    "h": 540
+  },
+  "bg-deserto": {
+    "src": "assets/bg-deserto.png",
+    "w": 1920,
+    "h": 540
+  },
+  "bg-dolciumi": {
+    "src": "assets/bg-dolciumi.png",
+    "w": 1920,
+    "h": 540
+  },
+  "bg-giocattoli": {
+    "src": "assets/bg-giocattoli.png",
+    "w": 1920,
+    "h": 540
+  },
+  "bg-giungla": {
+    "src": "assets/bg-giungla.png",
+    "w": 1920,
+    "h": 540
+  },
+  "bg-lava": {
+    "src": "assets/bg-lava.png",
+    "w": 1920,
+    "h": 540
+  },
+  "bg-miniera": {
+    "src": "assets/bg-miniera.png",
+    "w": 1920,
+    "h": 540
+  },
+  "bg-neve": {
+    "src": "assets/bg-neve.png",
+    "w": 1920,
+    "h": 540
+  },
+  "bg-notte": {
+    "src": "assets/bg-notte.png",
+    "w": 1920,
+    "h": 540
+  },
+  "bg-nuvole": {
+    "src": "assets/bg-nuvole.png",
+    "w": 1920,
+    "h": 540
+  },
+  "bg-orologi": {
+    "src": "assets/bg-orologi.png",
+    "w": 1920,
+    "h": 540
+  },
+  "bg-spazio": {
+    "src": "assets/bg-spazio.png",
+    "w": 1920,
+    "h": 540
+  },
+  "bg-spettrale": {
+    "src": "assets/bg-spettrale.png",
+    "w": 1920,
+    "h": 540
+  },
+  "bg-tramonto": {
+    "src": "assets/bg-tramonto.png",
+    "w": 1920,
+    "h": 540
+  },
+  "bg-tubi": {
+    "src": "assets/bg-tubi.png",
+    "w": 1920,
+    "h": 540
+  },
+  "bg-villaggio": {
+    "src": "assets/bg-villaggio.png",
+    "w": 1920,
+    "h": 540
+  },
+  "block": {
+    "src": "assets/block.png",
+    "w": 48,
+    "h": 48
+  },
+  "books": {
+    "src": "assets/books.png",
+    "w": 82,
+    "h": 58
+  },
+  "bookworm": {
+    "src": "assets/bookworm.png",
+    "w": 114,
+    "h": 100
+  },
+  "boss-baffone-attack": {
+    "src": "assets/boss-baffone-attack.png",
+    "w": 316,
+    "h": 276
+  },
+  "boss-baffone-idle": {
+    "src": "assets/boss-baffone-idle.png",
+    "w": 316,
+    "h": 276
+  },
+  "boss-balena-attack": {
+    "src": "assets/boss-balena-attack.png",
+    "w": 300,
+    "h": 210
+  },
+  "boss-balena-idle": {
+    "src": "assets/boss-balena-idle.png",
+    "w": 300,
+    "h": 210
+  },
+  "boss-cometa-attack": {
+    "src": "assets/boss-cometa-attack.png",
+    "w": 286,
+    "h": 262
+  },
+  "boss-cometa-idle": {
+    "src": "assets/boss-cometa-idle.png",
+    "w": 286,
+    "h": 262
+  },
+  "boss-conte-attack": {
+    "src": "assets/boss-conte-attack.png",
+    "w": 268,
+    "h": 248
+  },
+  "boss-conte-idle": {
+    "src": "assets/boss-conte-idle.png",
+    "w": 268,
+    "h": 248
+  },
+  "boss-drago-attack": {
+    "src": "assets/boss-drago-attack.png",
+    "w": 332,
+    "h": 252
+  },
+  "boss-drago-idle": {
+    "src": "assets/boss-drago-idle.png",
+    "w": 332,
+    "h": 252
+  },
+  "boss-faraone-attack": {
+    "src": "assets/boss-faraone-attack.png",
+    "w": 276,
+    "h": 262
+  },
+  "boss-faraone-idle": {
+    "src": "assets/boss-faraone-idle.png",
+    "w": 276,
+    "h": 262
+  },
+  "boss-gufo-attack": {
+    "src": "assets/boss-gufo-attack.png",
+    "w": 276,
+    "h": 238
+  },
+  "boss-gufo-idle": {
+    "src": "assets/boss-gufo-idle.png",
+    "w": 276,
+    "h": 238
+  },
+  "boss-orsacchiotto-attack": {
+    "src": "assets/boss-orsacchiotto-attack.png",
+    "w": 336,
+    "h": 264
+  },
+  "boss-orsacchiotto-idle": {
+    "src": "assets/boss-orsacchiotto-idle.png",
+    "w": 336,
+    "h": 264
+  },
+  "boss-polpo-attack": {
+    "src": "assets/boss-polpo-attack.png",
+    "w": 296,
+    "h": 268
+  },
+  "boss-polpo-idle": {
+    "src": "assets/boss-polpo-idle.png",
+    "w": 296,
+    "h": 268
+  },
+  "boss-relatore-attack": {
+    "src": "assets/boss-relatore-attack.png",
+    "w": 284,
+    "h": 264
+  },
+  "boss-relatore-idle": {
+    "src": "assets/boss-relatore-idle.png",
+    "w": 284,
+    "h": 264
+  },
+  "boss-ritardo-attack": {
+    "src": "assets/boss-ritardo-attack.png",
+    "w": 312,
+    "h": 282
+  },
+  "boss-ritardo-idle": {
+    "src": "assets/boss-ritardo-idle.png",
+    "w": 312,
+    "h": 282
+  },
+  "boss-silenzio-attack": {
+    "src": "assets/boss-silenzio-attack.png",
+    "w": 324,
+    "h": 254
+  },
+  "boss-silenzio-idle": {
+    "src": "assets/boss-silenzio-idle.png",
+    "w": 324,
+    "h": 254
+  },
+  "boss-talpa-attack": {
+    "src": "assets/boss-talpa-attack.png",
+    "w": 390,
+    "h": 270
+  },
+  "boss-talpa-idle": {
+    "src": "assets/boss-talpa-idle.png",
+    "w": 390,
+    "h": 270
+  },
+  "boss-temporale-attack": {
+    "src": "assets/boss-temporale-attack.png",
+    "w": 262,
+    "h": 264
+  },
+  "boss-temporale-idle": {
+    "src": "assets/boss-temporale-idle.png",
+    "w": 262,
+    "h": 264
+  },
+  "boss-torta-attack": {
+    "src": "assets/boss-torta-attack.png",
+    "w": 264,
+    "h": 294
+  },
+  "boss-torta-idle": {
+    "src": "assets/boss-torta-idle.png",
+    "w": 264,
+    "h": 294
+  },
+  "boss-unicorno-attack": {
+    "src": "assets/boss-unicorno-attack.png",
+    "w": 298,
+    "h": 256
+  },
+  "boss-unicorno-idle": {
+    "src": "assets/boss-unicorno-idle.png",
+    "w": 298,
+    "h": 256
+  },
+  "butterfly": {
+    "src": "assets/butterfly.png",
+    "w": 104,
+    "h": 100
+  },
+  "button-down": {
+    "src": "assets/button-down.png",
+    "w": 48,
+    "h": 16
+  },
+  "button-up": {
+    "src": "assets/button-up.png",
+    "w": 48,
+    "h": 16
+  },
+  "candyBee": {
+    "src": "assets/candyBee.png",
+    "w": 114,
+    "h": 92
+  },
+  "cannon": {
+    "src": "assets/cannon.png",
+    "w": 64,
+    "h": 64
+  },
+  "caveBat": {
+    "src": "assets/caveBat.png",
+    "w": 116,
+    "h": 82
+  },
+  "clockMouse": {
+    "src": "assets/clockMouse.png",
+    "w": 132,
+    "h": 82
+  },
+  "cloud-platform": {
+    "src": "assets/cloud-platform.png",
+    "w": 48,
+    "h": 24
+  },
+  "cloudling": {
+    "src": "assets/cloudling.png",
+    "w": 100,
+    "h": 92
+  },
+  "coin": {
+    "src": "assets/coin.png",
+    "w": 47,
+    "h": 55
+  },
+  "conveyor": {
+    "src": "assets/conveyor.png",
+    "w": 48,
+    "h": 48
+  },
+  "cover": {
+    "src": "assets/cover.png",
+    "w": 716,
+    "h": 452
+  },
+  "crab": {
+    "src": "assets/crab.png",
+    "w": 118,
+    "h": 90
+  },
+  "crate": {
+    "src": "assets/crate.png",
+    "w": 53,
+    "h": 52
+  },
+  "cuckoo": {
+    "src": "assets/cuckoo.png",
+    "w": 126,
+    "h": 122
+  },
+  "cupcake": {
+    "src": "assets/cupcake.png",
+    "w": 86,
+    "h": 112
+  },
+  "dictionary": {
+    "src": "assets/dictionary.png",
+    "w": 112,
+    "h": 96
+  },
+  "door": {
+    "src": "assets/door.png",
+    "w": 48,
+    "h": 96
+  },
+  "drone": {
+    "src": "assets/drone.png",
+    "w": 120,
+    "h": 76
+  },
+  "dynamiter": {
+    "src": "assets/dynamiter.png",
+    "w": 104,
+    "h": 112
+  },
+  "fireBird": {
+    "src": "assets/fireBird.png",
+    "w": 114,
+    "h": 100
+  },
+  "flower": {
+    "src": "assets/flower.png",
+    "w": 42,
+    "h": 61
+  },
+  "flyingBook": {
+    "src": "assets/flyingBook.png",
+    "w": 132,
+    "h": 98
+  },
+  "fragile": {
+    "src": "assets/fragile.png",
+    "w": 48,
+    "h": 48
+  },
+  "frog": {
+    "src": "assets/frog.png",
+    "w": 102,
+    "h": 84
+  },
+  "gearBeetle": {
+    "src": "assets/gearBeetle.png",
+    "w": 120,
+    "h": 80
+  },
+  "ghost": {
+    "src": "assets/ghost.png",
+    "w": 102,
+    "h": 90
+  },
+  "glass": {
+    "src": "assets/glass.png",
+    "w": 48,
+    "h": 79
+  },
+  "goal": {
+    "src": "assets/goal.png",
+    "w": 160,
+    "h": 260
+  },
+  "gumballer": {
+    "src": "assets/gumballer.png",
+    "w": 90,
+    "h": 116
+  },
+  "heart": {
+    "src": "assets/heart.png",
+    "w": 34,
+    "h": 28
+  },
+  "hedgehog": {
+    "src": "assets/hedgehog.png",
+    "w": 88,
+    "h": 72
+  },
+  "hermitCrab": {
+    "src": "assets/hermitCrab.png",
+    "w": 122,
+    "h": 98
+  },
+  "hero-occhiali-idle": {
+    "src": "assets/hero-occhiali-idle.png",
+    "w": 71,
+    "h": 137
+  },
+  "hero-occhiali-jump": {
+    "src": "assets/hero-occhiali-jump.png",
+    "w": 144,
+    "h": 128
+  },
+  "hero-occhiali-run1": {
+    "src": "assets/hero-occhiali-run1.png",
+    "w": 141,
+    "h": 123
+  },
+  "hero-occhiali-run2": {
+    "src": "assets/hero-occhiali-run2.png",
+    "w": 141,
+    "h": 123
+  },
+  "hero-occhiali-throw": {
+    "src": "assets/hero-occhiali-throw.png",
+    "w": 118,
+    "h": 116
+  },
+  "hero-ricci-idle": {
+    "src": "assets/hero-ricci-idle.png",
+    "w": 73,
+    "h": 139
+  },
+  "hero-ricci-jump": {
+    "src": "assets/hero-ricci-jump.png",
+    "w": 103,
+    "h": 133
+  },
+  "hero-ricci-run1": {
+    "src": "assets/hero-ricci-run1.png",
+    "w": 107,
+    "h": 126
+  },
+  "hero-ricci-run2": {
+    "src": "assets/hero-ricci-run2.png",
+    "w": 103,
+    "h": 126
+  },
+  "hero-ricci-throw": {
+    "src": "assets/hero-ricci-throw.png",
+    "w": 97,
+    "h": 115
+  },
+  "house-ada": {
+    "src": "assets/house-ada.png",
+    "w": 192,
+    "h": 202
+  },
+  "house-amina": {
+    "src": "assets/house-amina.png",
+    "w": 192,
+    "h": 200
+  },
+  "house-bit": {
+    "src": "assets/house-bit.png",
+    "w": 168,
+    "h": 200
+  },
+  "house-brace": {
+    "src": "assets/house-brace.png",
+    "w": 188,
+    "h": 212
+  },
+  "house-celeste": {
+    "src": "assets/house-celeste.png",
+    "w": 194,
+    "h": 184
+  },
+  "house-ettore": {
+    "src": "assets/house-ettore.png",
+    "w": 158,
+    "h": 190
+  },
+  "house-gino": {
+    "src": "assets/house-gino.png",
+    "w": 192,
+    "h": 158
+  },
+  "house-iride": {
+    "src": "assets/house-iride.png",
+    "w": 180,
+    "h": 206
+  },
+  "house-lina": {
+    "src": "assets/house-lina.png",
+    "w": 180,
+    "h": 186
+  },
+  "house-marina": {
+    "src": "assets/house-marina.png",
+    "w": 180,
+    "h": 198
+  },
+  "house-nina": {
+    "src": "assets/house-nina.png",
+    "w": 188,
+    "h": 204
+  },
+  "house-oreste": {
+    "src": "assets/house-oreste.png",
+    "w": 188,
+    "h": 192
+  },
+  "house-pina": {
+    "src": "assets/house-pina.png",
+    "w": 176,
+    "h": 186
+  },
+  "house-stella": {
+    "src": "assets/house-stella.png",
+    "w": 192,
+    "h": 200
+  },
+  "house-tubo": {
+    "src": "assets/house-tubo.png",
+    "w": 188,
+    "h": 204
+  },
+  "house-zoe": {
+    "src": "assets/house-zoe.png",
+    "w": 188,
+    "h": 180
+  },
+  "inkwell": {
+    "src": "assets/inkwell.png",
+    "w": 106,
+    "h": 130
+  },
+  "jackInBox": {
+    "src": "assets/jackInBox.png",
+    "w": 110,
+    "h": 124
+  },
+  "jellyfish": {
+    "src": "assets/jellyfish.png",
+    "w": 88,
+    "h": 102
+  },
+  "juggler": {
+    "src": "assets/juggler.png",
+    "w": 106,
+    "h": 144
+  },
+  "key": {
+    "src": "assets/key.png",
+    "w": 28,
+    "h": 40
+  },
+  "lamp": {
+    "src": "assets/lamp.png",
+    "w": 23,
+    "h": 146
+  },
+  "laser": {
+    "src": "assets/laser.png",
+    "w": 48,
+    "h": 48
+  },
+  "laserEye": {
+    "src": "assets/laserEye.png",
+    "w": 82,
+    "h": 106
+  },
+  "lavaBlob": {
+    "src": "assets/lavaBlob.png",
+    "w": 94,
+    "h": 90
+  },
+  "lever-left": {
+    "src": "assets/lever-left.png",
+    "w": 48,
+    "h": 48
+  },
+  "lever-right": {
+    "src": "assets/lever-right.png",
+    "w": 48,
+    "h": 48
+  },
+  "lock": {
+    "src": "assets/lock.png",
+    "w": 48,
+    "h": 48
+  },
+  "logo": {
+    "src": "assets/logo.png",
+    "w": 398,
+    "h": 159
+  },
+  "magmaSlug": {
+    "src": "assets/magmaSlug.png",
+    "w": 112,
+    "h": 86
+  },
+  "medal-argento": {
+    "src": "assets/medal-argento.png",
+    "w": 64,
+    "h": 64
+  },
+  "medal-bronzo": {
+    "src": "assets/medal-bronzo.png",
+    "w": 64,
+    "h": 64
+  },
+  "medal-oro": {
+    "src": "assets/medal-oro.png",
+    "w": 64,
+    "h": 64
+  },
+  "mid-abisso": {
+    "src": "assets/mid-abisso.png",
+    "w": 1920,
+    "h": 540
+  },
+  "mid-aperitivo": {
+    "src": "assets/mid-aperitivo.png",
+    "w": 1920,
+    "h": 540
+  },
+  "mid-arcobaleno": {
+    "src": "assets/mid-arcobaleno.png",
+    "w": 1920,
+    "h": 540
+  },
+  "mid-biblioteca": {
+    "src": "assets/mid-biblioteca.png",
+    "w": 1920,
+    "h": 540
+  },
+  "mid-campus": {
+    "src": "assets/mid-campus.png",
+    "w": 1920,
+    "h": 540
+  },
+  "mid-ciber": {
+    "src": "assets/mid-ciber.png",
+    "w": 1920,
+    "h": 540
+  },
+  "mid-circo": {
+    "src": "assets/mid-circo.png",
+    "w": 1920,
+    "h": 540
+  },
+  "mid-deserto": {
+    "src": "assets/mid-deserto.png",
+    "w": 1920,
+    "h": 540
+  },
+  "mid-dolciumi": {
+    "src": "assets/mid-dolciumi.png",
+    "w": 1920,
+    "h": 540
+  },
+  "mid-giocattoli": {
+    "src": "assets/mid-giocattoli.png",
+    "w": 1920,
+    "h": 540
+  },
+  "mid-giungla": {
+    "src": "assets/mid-giungla.png",
+    "w": 1920,
+    "h": 540
+  },
+  "mid-lava": {
+    "src": "assets/mid-lava.png",
+    "w": 1920,
+    "h": 540
+  },
+  "mid-miniera": {
+    "src": "assets/mid-miniera.png",
+    "w": 1920,
+    "h": 540
+  },
+  "mid-neve": {
+    "src": "assets/mid-neve.png",
+    "w": 1920,
+    "h": 540
+  },
+  "mid-notte": {
+    "src": "assets/mid-notte.png",
+    "w": 1920,
+    "h": 540
+  },
+  "mid-nuvole": {
+    "src": "assets/mid-nuvole.png",
+    "w": 1920,
+    "h": 540
+  },
+  "mid-orologi": {
+    "src": "assets/mid-orologi.png",
+    "w": 1920,
+    "h": 540
+  },
+  "mid-spazio": {
+    "src": "assets/mid-spazio.png",
+    "w": 1920,
+    "h": 540
+  },
+  "mid-spettrale": {
+    "src": "assets/mid-spettrale.png",
+    "w": 1920,
+    "h": 540
+  },
+  "mid-tramonto": {
+    "src": "assets/mid-tramonto.png",
+    "w": 1920,
+    "h": 540
+  },
+  "mid-tubi": {
+    "src": "assets/mid-tubi.png",
+    "w": 1920,
+    "h": 540
+  },
+  "mid-villaggio": {
+    "src": "assets/mid-villaggio.png",
+    "w": 1920,
+    "h": 540
+  },
+  "mole": {
+    "src": "assets/mole.png",
+    "w": 112,
+    "h": 92
+  },
+  "moonBlob": {
+    "src": "assets/moonBlob.png",
+    "w": 80,
+    "h": 86
+  },
+  "mosquito": {
+    "src": "assets/mosquito.png",
+    "w": 114,
+    "h": 96
+  },
+  "moving-platform": {
+    "src": "assets/moving-platform.png",
+    "w": 96,
+    "h": 24
+  },
+  "mummy": {
+    "src": "assets/mummy.png",
+    "w": 98,
+    "h": 116
+  },
+  "npc-ada": {
+    "src": "assets/npc-ada.png",
+    "w": 92,
+    "h": 150
+  },
+  "npc-amina": {
+    "src": "assets/npc-amina.png",
+    "w": 92,
+    "h": 148
+  },
+  "npc-bit": {
+    "src": "assets/npc-bit.png",
+    "w": 94,
+    "h": 150
+  },
+  "npc-brace": {
+    "src": "assets/npc-brace.png",
+    "w": 102,
+    "h": 152
+  },
+  "npc-celeste": {
+    "src": "assets/npc-celeste.png",
+    "w": 108,
+    "h": 136
+  },
+  "npc-ettore": {
+    "src": "assets/npc-ettore.png",
+    "w": 94,
+    "h": 152
+  },
+  "npc-gino": {
+    "src": "assets/npc-gino.png",
+    "w": 90,
+    "h": 146
+  },
+  "npc-iride": {
+    "src": "assets/npc-iride.png",
+    "w": 92,
+    "h": 154
+  },
+  "npc-lina": {
+    "src": "assets/npc-lina.png",
+    "w": 98,
+    "h": 138
+  },
+  "npc-marina": {
+    "src": "assets/npc-marina.png",
+    "w": 102,
+    "h": 146
+  },
+  "npc-nina": {
+    "src": "assets/npc-nina.png",
+    "w": 128,
+    "h": 152
+  },
+  "npc-oreste": {
+    "src": "assets/npc-oreste.png",
+    "w": 98,
+    "h": 138
+  },
+  "npc-pina": {
+    "src": "assets/npc-pina.png",
+    "w": 94,
+    "h": 146
+  },
+  "npc-stella": {
+    "src": "assets/npc-stella.png",
+    "w": 94,
+    "h": 158
+  },
+  "npc-tubo": {
+    "src": "assets/npc-tubo.png",
+    "w": 98,
+    "h": 148
+  },
+  "npc-zoe": {
+    "src": "assets/npc-zoe.png",
+    "w": 92,
+    "h": 162
+  },
+  "piece-campanella-1": {
+    "src": "assets/piece-campanella-1.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-campanella-2": {
+    "src": "assets/piece-campanella-2.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-campanella-3": {
+    "src": "assets/piece-campanella-3.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-carillon-1": {
+    "src": "assets/piece-carillon-1.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-carillon-2": {
+    "src": "assets/piece-carillon-2.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-carillon-3": {
+    "src": "assets/piece-carillon-3.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-chiave-1": {
+    "src": "assets/piece-chiave-1.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-chiave-2": {
+    "src": "assets/piece-chiave-2.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-chiave-3": {
+    "src": "assets/piece-chiave-3.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-cilindro-1": {
+    "src": "assets/piece-cilindro-1.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-cilindro-2": {
+    "src": "assets/piece-cilindro-2.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-cilindro-3": {
+    "src": "assets/piece-cilindro-3.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-conchiglia-1": {
+    "src": "assets/piece-conchiglia-1.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-conchiglia-2": {
+    "src": "assets/piece-conchiglia-2.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-conchiglia-3": {
+    "src": "assets/piece-conchiglia-3.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-elica-1": {
+    "src": "assets/piece-elica-1.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-elica-2": {
+    "src": "assets/piece-elica-2.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-elica-3": {
+    "src": "assets/piece-elica-3.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-lanterna-1": {
+    "src": "assets/piece-lanterna-1.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-lanterna-2": {
+    "src": "assets/piece-lanterna-2.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-lanterna-3": {
+    "src": "assets/piece-lanterna-3.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-martello-1": {
+    "src": "assets/piece-martello-1.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-martello-2": {
+    "src": "assets/piece-martello-2.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-martello-3": {
+    "src": "assets/piece-martello-3.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-nucleo-1": {
+    "src": "assets/piece-nucleo-1.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-nucleo-2": {
+    "src": "assets/piece-nucleo-2.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-nucleo-3": {
+    "src": "assets/piece-nucleo-3.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-pendolo-1": {
+    "src": "assets/piece-pendolo-1.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-pendolo-2": {
+    "src": "assets/piece-pendolo-2.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-pendolo-3": {
+    "src": "assets/piece-pendolo-3.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-piccone-1": {
+    "src": "assets/piece-piccone-1.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-piccone-2": {
+    "src": "assets/piece-piccone-2.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-piccone-3": {
+    "src": "assets/piece-piccone-3.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-razzo-1": {
+    "src": "assets/piece-razzo-1.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-razzo-2": {
+    "src": "assets/piece-razzo-2.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-razzo-3": {
+    "src": "assets/piece-razzo-3.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-romanzo-1": {
+    "src": "assets/piece-romanzo-1.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-romanzo-2": {
+    "src": "assets/piece-romanzo-2.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-romanzo-3": {
+    "src": "assets/piece-romanzo-3.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-scettro-1": {
+    "src": "assets/piece-scettro-1.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-scettro-2": {
+    "src": "assets/piece-scettro-2.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-scettro-3": {
+    "src": "assets/piece-scettro-3.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-tavolozza-1": {
+    "src": "assets/piece-tavolozza-1.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-tavolozza-2": {
+    "src": "assets/piece-tavolozza-2.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-tavolozza-3": {
+    "src": "assets/piece-tavolozza-3.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-torta-1": {
+    "src": "assets/piece-torta-1.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-torta-2": {
+    "src": "assets/piece-torta-2.png",
+    "w": 128,
+    "h": 128
+  },
+  "piece-torta-3": {
+    "src": "assets/piece-torta-3.png",
+    "w": 128,
+    "h": 128
+  },
+  "pipe": {
+    "src": "assets/pipe.png",
+    "w": 48,
+    "h": 48
+  },
+  "platform": {
+    "src": "assets/platform.png",
+    "w": 164,
+    "h": 51
+  },
+  "pocketWatch": {
+    "src": "assets/pocketWatch.png",
+    "w": 134,
+    "h": 108
+  },
+  "portrait-occhiali": {
+    "src": "assets/portrait-occhiali.png",
+    "w": 120,
+    "h": 95
+  },
+  "portrait-ricci": {
+    "src": "assets/portrait-ricci.png",
+    "w": 119,
+    "h": 104
+  },
+  "power-abbraccio": {
+    "src": "assets/power-abbraccio.png",
+    "w": 64,
+    "h": 64
+  },
+  "power-calma": {
+    "src": "assets/power-calma.png",
+    "w": 64,
+    "h": 64
+  },
+  "power-parete": {
+    "src": "assets/power-parete.png",
+    "w": 64,
+    "h": 64
+  },
+  "power-scatto": {
+    "src": "assets/power-scatto.png",
+    "w": 64,
+    "h": 64
+  },
+  "power-schianto": {
+    "src": "assets/power-schianto.png",
+    "w": 64,
+    "h": 64
+  },
+  "pudding": {
+    "src": "assets/pudding.png",
+    "w": 100,
+    "h": 98
+  },
+  "pumpkin": {
+    "src": "assets/pumpkin.png",
+    "w": 100,
+    "h": 106
+  },
+  "quest-campanella": {
+    "src": "assets/quest-campanella.png",
+    "w": 128,
+    "h": 128
+  },
+  "quest-carillon": {
+    "src": "assets/quest-carillon.png",
+    "w": 128,
+    "h": 128
+  },
+  "quest-chiave": {
+    "src": "assets/quest-chiave.png",
+    "w": 128,
+    "h": 128
+  },
+  "quest-cilindro": {
+    "src": "assets/quest-cilindro.png",
+    "w": 128,
+    "h": 128
+  },
+  "quest-conchiglia": {
+    "src": "assets/quest-conchiglia.png",
+    "w": 128,
+    "h": 128
+  },
+  "quest-elica": {
+    "src": "assets/quest-elica.png",
+    "w": 128,
+    "h": 128
+  },
+  "quest-lanterna": {
+    "src": "assets/quest-lanterna.png",
+    "w": 128,
+    "h": 128
+  },
+  "quest-martello": {
+    "src": "assets/quest-martello.png",
+    "w": 128,
+    "h": 128
+  },
+  "quest-nucleo": {
+    "src": "assets/quest-nucleo.png",
+    "w": 128,
+    "h": 128
+  },
+  "quest-pendolo": {
+    "src": "assets/quest-pendolo.png",
+    "w": 128,
+    "h": 128
+  },
+  "quest-piccone": {
+    "src": "assets/quest-piccone.png",
+    "w": 128,
+    "h": 128
+  },
+  "quest-razzo": {
+    "src": "assets/quest-razzo.png",
+    "w": 128,
+    "h": 128
+  },
+  "quest-romanzo": {
+    "src": "assets/quest-romanzo.png",
+    "w": 128,
+    "h": 128
+  },
+  "quest-scettro": {
+    "src": "assets/quest-scettro.png",
+    "w": 128,
+    "h": 128
+  },
+  "quest-tavolozza": {
+    "src": "assets/quest-tavolozza.png",
+    "w": 128,
+    "h": 128
+  },
+  "quest-torta": {
+    "src": "assets/quest-torta.png",
+    "w": 128,
+    "h": 128
+  },
+  "rainbow-a": {
+    "src": "assets/rainbow-a.png",
+    "w": 48,
+    "h": 16
+  },
+  "rainbow-b": {
+    "src": "assets/rainbow-b.png",
+    "w": 48,
+    "h": 16
+  },
+  "rat": {
+    "src": "assets/rat.png",
+    "w": 124,
+    "h": 80
+  },
+  "robot": {
+    "src": "assets/robot.png",
+    "w": 96,
+    "h": 112
+  },
+  "saucer": {
+    "src": "assets/saucer.png",
+    "w": 120,
+    "h": 86
+  },
+  "scarab": {
+    "src": "assets/scarab.png",
+    "w": 112,
+    "h": 78
+  },
+  "scorpion": {
+    "src": "assets/scorpion.png",
+    "w": 122,
+    "h": 96
+  },
+  "seagull": {
+    "src": "assets/seagull.png",
+    "w": 112,
+    "h": 94
+  },
+  "sheep": {
+    "src": "assets/sheep.png",
+    "w": 106,
+    "h": 86
+  },
+  "shot": {
+    "src": "assets/shot.png",
+    "w": 24,
+    "h": 24
+  },
+  "sign": {
+    "src": "assets/sign.png",
+    "w": 130,
+    "h": 98
+  },
+  "skeleton": {
+    "src": "assets/skeleton.png",
+    "w": 80,
+    "h": 112
+  },
+  "sliding-block": {
+    "src": "assets/sliding-block.png",
+    "w": 48,
+    "h": 48
+  },
+  "slime": {
+    "src": "assets/slime.png",
+    "w": 92,
+    "h": 88
+  },
+  "snack": {
+    "src": "assets/snack.png",
+    "w": 94,
+    "h": 60
+  },
+  "snail": {
+    "src": "assets/snail.png",
+    "w": 110,
+    "h": 86
+  },
+  "spikeBot": {
+    "src": "assets/spikeBot.png",
+    "w": 116,
+    "h": 90
+  },
+  "spring": {
+    "src": "assets/spring.png",
+    "w": 48,
+    "h": 36
+  },
+  "tiles-abisso": {
+    "src": "assets/tiles-abisso.png",
+    "w": 432,
+    "h": 48
+  },
+  "tiles-aperitivo": {
+    "src": "assets/tiles-aperitivo.png",
+    "w": 432,
+    "h": 48
+  },
+  "tiles-arcobaleno": {
+    "src": "assets/tiles-arcobaleno.png",
+    "w": 432,
+    "h": 48
+  },
+  "tiles-biblioteca": {
+    "src": "assets/tiles-biblioteca.png",
+    "w": 432,
+    "h": 48
+  },
+  "tiles-campus": {
+    "src": "assets/tiles-campus.png",
+    "w": 432,
+    "h": 48
+  },
+  "tiles-ciber": {
+    "src": "assets/tiles-ciber.png",
+    "w": 432,
+    "h": 48
+  },
+  "tiles-circo": {
+    "src": "assets/tiles-circo.png",
+    "w": 432,
+    "h": 48
+  },
+  "tiles-deserto": {
+    "src": "assets/tiles-deserto.png",
+    "w": 432,
+    "h": 48
+  },
+  "tiles-dolciumi": {
+    "src": "assets/tiles-dolciumi.png",
+    "w": 432,
+    "h": 48
+  },
+  "tiles-giocattoli": {
+    "src": "assets/tiles-giocattoli.png",
+    "w": 432,
+    "h": 48
+  },
+  "tiles-giungla": {
+    "src": "assets/tiles-giungla.png",
+    "w": 432,
+    "h": 48
+  },
+  "tiles-lava": {
+    "src": "assets/tiles-lava.png",
+    "w": 432,
+    "h": 48
+  },
+  "tiles-miniera": {
+    "src": "assets/tiles-miniera.png",
+    "w": 432,
+    "h": 48
+  },
+  "tiles-neve": {
+    "src": "assets/tiles-neve.png",
+    "w": 432,
+    "h": 48
+  },
+  "tiles-notte": {
+    "src": "assets/tiles-notte.png",
+    "w": 432,
+    "h": 48
+  },
+  "tiles-nuvole": {
+    "src": "assets/tiles-nuvole.png",
+    "w": 432,
+    "h": 48
+  },
+  "tiles-orologi": {
+    "src": "assets/tiles-orologi.png",
+    "w": 432,
+    "h": 48
+  },
+  "tiles-spazio": {
+    "src": "assets/tiles-spazio.png",
+    "w": 432,
+    "h": 48
+  },
+  "tiles-spettrale": {
+    "src": "assets/tiles-spettrale.png",
+    "w": 432,
+    "h": 48
+  },
+  "tiles-tramonto": {
+    "src": "assets/tiles-tramonto.png",
+    "w": 432,
+    "h": 48
+  },
+  "tiles-tubi": {
+    "src": "assets/tiles-tubi.png",
+    "w": 432,
+    "h": 48
+  },
+  "tiles-villaggio": {
+    "src": "assets/tiles-villaggio.png",
+    "w": 432,
+    "h": 48
+  },
+  "toyPlane": {
+    "src": "assets/toyPlane.png",
+    "w": 120,
+    "h": 86
+  },
+  "toyTank": {
+    "src": "assets/toyTank.png",
+    "w": 134,
+    "h": 88
+  },
+  "turret": {
+    "src": "assets/turret.png",
+    "w": 104,
+    "h": 102
+  },
+  "university": {
+    "src": "assets/university.png",
+    "w": 408,
+    "h": 212
+  },
+  "upgrade-assicurazione": {
+    "src": "assets/upgrade-assicurazione.png",
+    "w": 64,
+    "h": 64
+  },
+  "upgrade-biglietto-d-auguri": {
+    "src": "assets/upgrade-biglietto-d-auguri.png",
+    "w": 64,
+    "h": 64
+  },
+  "upgrade-brindisi-a-catena": {
+    "src": "assets/upgrade-brindisi-a-catena.png",
+    "w": 64,
+    "h": 64
+  },
+  "upgrade-calamita": {
+    "src": "assets/upgrade-calamita.png",
+    "w": 64,
+    "h": 64
+  },
+  "upgrade-cuore-extra": {
+    "src": "assets/upgrade-cuore-extra.png",
+    "w": 64,
+    "h": 64
+  },
+  "upgrade-doppio-caffe": {
+    "src": "assets/upgrade-doppio-caffe.png",
+    "w": 64,
+    "h": 64
+  },
+  "upgrade-fiore-di-ghiaccio": {
+    "src": "assets/upgrade-fiore-di-ghiaccio.png",
+    "w": 64,
+    "h": 64
+  },
+  "upgrade-fiori-potenziati": {
+    "src": "assets/upgrade-fiori-potenziati.png",
+    "w": 64,
+    "h": 64
+  },
+  "upgrade-fiori-rimbalzanti": {
+    "src": "assets/upgrade-fiori-rimbalzanti.png",
+    "w": 64,
+    "h": 64
+  },
+  "upgrade-gomma-da-masticare": {
+    "src": "assets/upgrade-gomma-da-masticare.png",
+    "w": 64,
+    "h": 64
+  },
+  "upgrade-mantello-piuma": {
+    "src": "assets/upgrade-mantello-piuma.png",
+    "w": 64,
+    "h": 64
+  },
+  "upgrade-monete-doppie": {
+    "src": "assets/upgrade-monete-doppie.png",
+    "w": 64,
+    "h": 64
+  },
+  "upgrade-paracadute": {
+    "src": "assets/upgrade-paracadute.png",
+    "w": 64,
+    "h": 64
+  },
+  "upgrade-pioggia-di-monete": {
+    "src": "assets/upgrade-pioggia-di-monete.png",
+    "w": 64,
+    "h": 64
+  },
+  "upgrade-ripasso-veloce": {
+    "src": "assets/upgrade-ripasso-veloce.png",
+    "w": 64,
+    "h": 64
+  },
+  "upgrade-scarpe-da-corsa": {
+    "src": "assets/upgrade-scarpe-da-corsa.png",
+    "w": 64,
+    "h": 64
+  },
+  "upgrade-scorta-di-fiori": {
+    "src": "assets/upgrade-scorta-di-fiori.png",
+    "w": 64,
+    "h": 64
+  },
+  "upgrade-scudo-magico": {
+    "src": "assets/upgrade-scudo-magico.png",
+    "w": 64,
+    "h": 64
+  },
+  "upgrade-seconda-possibilita": {
+    "src": "assets/upgrade-seconda-possibilita.png",
+    "w": 64,
+    "h": 64
+  },
+  "upgrade-suole-chiodate": {
+    "src": "assets/upgrade-suole-chiodate.png",
+    "w": 64,
+    "h": 64
+  },
+  "upgrade-ventaglio-di-fiori": {
+    "src": "assets/upgrade-ventaglio-di-fiori.png",
+    "w": 64,
+    "h": 64
+  },
+  "urchin": {
+    "src": "assets/urchin.png",
+    "w": 100,
+    "h": 96
+  },
+  "valve": {
+    "src": "assets/valve.png",
+    "w": 106,
+    "h": 104
+  },
+  "vulture": {
+    "src": "assets/vulture.png",
+    "w": 116,
+    "h": 108
+  },
+  "wall-x": {
+    "src": "assets/wall-x.png",
+    "w": 48,
+    "h": 48
+  },
+  "wall-y": {
+    "src": "assets/wall-y.png",
+    "w": 48,
+    "h": 48
+  },
+  "windupSoldier": {
+    "src": "assets/windupSoldier.png",
+    "w": 102,
+    "h": 140
+  }
+}

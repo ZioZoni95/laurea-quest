@@ -1,0 +1,6 @@
+# Poster originali: contengono volti reali e non servono per giocare. Li usa solo tools/estrai_sprite.py.
+materiale-originale/
+
+__pycache__/
+node_modules/
+.claude/

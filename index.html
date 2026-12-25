@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>Laurea Quest</title>
+  <meta name="description" content="Platform in pixel art: dalle aule al brindisi di laurea.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#070b2a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/portrait-occhiali.png">
+  <link rel="apple-touch-icon" href="assets/portrait-occhiali.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <main id="stage">
+    <canvas id="game" aria-label="Area di gioco"></canvas>
+    <div id="screens" hidden></div>
+    <div id="hud"></div>
+    <p id="message" role="alert">Caricamento…</p>
+  </main>
+  <div id="touch" hidden></div>
+  <div id="rotate">
+    <span class="rotate-icon" aria-hidden="true">⟳</span>
+    <p>Ruota il dispositivo in orizzontale per giocare</p>
+  </div>
+  <noscript>Per giocare a Laurea Quest serve JavaScript attivo.</noscript>
+</body>
+</html>

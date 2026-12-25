@@ -1,0 +1,14 @@
+{
+  "name": "Laurea Quest",
+  "short_name": "Laurea Quest",
+  "description": "Platform in pixel art: dalle aule al brindisi di laurea.",
+  "lang": "it",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#070b2a",
+  "theme_color": "#070b2a",
+  "icons": [
+    { "src": "assets/portrait-occhiali.png", "sizes": "any", "type": "image/png" }
+  ]
+}
