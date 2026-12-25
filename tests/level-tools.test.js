@@ -73,6 +73,45 @@ test('risolve un rompicapo con blocchi, pulsante e porta', () => {
   assert.throws(() => solvePuzzle(level, 'X3'), /Tappa non valida/);
 });
 
+test('un enigma senza soluzione non passa', () => {
+  // La porta arriva fino in cima e il muro ferma il blocco prima del pulsante.
+  const door = '..............D...............';
+  const rows = [...Array.from({ length: 8 }, () => door), '.P....M.#..u..D..............T', GROUND, GROUND];
+  const level = buildLevel(rows, { doubleJump: true, puzzle: true });
+  assert.equal(solvePuzzle(level, 'M1@11 D T', { maxStates: 3000 }).failedStage, 'M1@11');
+  const attempt = 'R300';
+  assert.equal(playSolution(level, attempt).isComplete, false);
+  assert.equal(exploreLevel(level, { solution: attempt }).isGoalReachable, false);
+});
+
+test('in un rompicapo trova un oggetto irraggiungibile anche se il traguardo si raggiunge', () => {
+  const rows = ['.', '#####', '#.o.#', '#####', '.', '.P....M................o.....T', GROUND, GROUND];
+  const level = buildLevel(rows, { doubleJump: true, puzzle: true });
+  const exploration = exploreLevel(level, { solution: 'R16' });
+  assert.ok(exploration.isGoalReachable);
+  assert.deepEqual(describe(exploration), ['coin']);
+});
+
+test('in acqua non dà per irraggiungibile ciò che dipende dalla rincorsa', () => {
+  const maps = [
+    ['....#....o....................', '.', '.....#........................', '.P...........................T'],
+    ['......o.#.....................', '.', '.P.......#...................T'],
+  ];
+  for (const rows of maps) {
+    const { exploration } = solve([...rows, GROUND], { water: true });
+    assert.deepEqual(describe(exploration), []);
+    assert.deepEqual(exploration.deadEnds, []);
+  }
+});
+
+test('una tappa "i" riaziona davvero la leva, senza passare dal ripristino', () => {
+  const rows = ['.P...i.......................T', GROUND, GROUND];
+  const level = buildLevel(rows, { puzzle: true });
+  const { solution } = solvePuzzle(level, 'i E@12,8 i T');
+  assert.ok(playSolution(level, solution).isComplete);
+  assert.doesNotMatch(solution, /D/);
+});
+
 test('le regole della mappa segnalano gli errori comuni', () => {
   const problemsOf = (rows, options) => findMapProblems(buildLevel(rows, options)).join('\n');
   const valid = ['.P.N...k..g..................T', GROUND, GROUND];

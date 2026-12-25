@@ -18,8 +18,6 @@ oggetti rotti in tre pezzi.
 | **Villaggio** | **Prove a tempo** |
 | ![Personaggi del villaggio](docs/media/villaggio.png) | ![Prove a tempo con medaglie](docs/media/prove.png) |
 
-> **Lavori in corso.** I mondi 1, 6, 7, 8, 9, 10 e 12 sono completi; negli altri mancano ancora dei livelli.
-
 ## Giocare online
 
 <https://davideginna.github.io/laurea-quest/>, da PC, telefono o tablet. Ogni `push` su `main` prova il gioco e, se i test

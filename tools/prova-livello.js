@@ -58,8 +58,8 @@ function checkPuzzle(level, stages) {
 }
 
 function recordSolution(level, stages) {
-  const { solution, failedStage, situations } = solvePuzzle(level, stages);
-  report(solution !== undefined, 'tutte le tappe sono possibili', `tappa ${failedStage} non raggiunta dopo ${situations} situazioni`);
+  const { solution, failedStage } = solvePuzzle(level, stages);
+  report(solution !== undefined, 'tutte le tappe sono possibili', `tappa ${failedStage} non raggiunta: aggiungine una intermedia`);
   if (solution === undefined) return;
   writeSolution(level, solution);
   note(`soluzione salvata in ${solutionPath(level.id)}`);

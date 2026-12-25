@@ -4,9 +4,9 @@ Un livello è una mappa di testo in `src/data/levels/mondo-<n>-<nome>.js`. Si mo
 editor e si controlla con un comando, senza aprire il gioco:
 
 ```bash
-node tools/prova-livello.js primo-giorno     # un livello
-node --test tests/livelli/mondo-03.test.js   # un mondo
-npm test                                     # tutto
+node tools/prova-livello.js primo-giorno       # un livello
+node --test tests/livelli/mondo-03/*.test.js   # un mondo
+npm test                                       # tutto
 ```
 
 ## Il livello
@@ -55,7 +55,7 @@ Righe e colonne si contano da 0. Una casella misura 48 px; l'eroe è alto una ca
 | `S` | molla | basta toccarla |
 | `m` | piattaforma mobile, larga 2 caselle | parte da qui e va a destra fino a 4 caselle |
 | `e` | piattaforma mobile, larga 2 caselle | parte da qui e sale fino a 3 caselle |
-| `n` | nuvola | regge 0,7 s dal primo tocco, torna dopo 2 s |
+| `n` | nuvola | regge 1 s dal primo tocco, torna dopo 2 s |
 | `x` `y` | arcobaleni alternati | 2,8 s accesi e 2 s spenti; a ogni cambio restano insieme 0,4 s. All'inizio c'è `x` |
 | `l` | laser, una casella | 1,5 s spento e 0,9 s acceso, tutti insieme; in colonna formano una barriera |
 | `1`-`4` | tubi, sempre a coppie | due caselle libere sopra; si entra con Giù stando sopra |
@@ -198,5 +198,9 @@ Il file contiene mosse come `R40 RJ25 .10 D61`: direzione (`R` destra, `L` sinis
 
 ## Quanto durano i test
 
-Ogni mondo ha un file in `tests/livelli/`, così Node li prova in parallelo. Un livello normale richiede 1-3 secondi,
-uno pieno di meccaniche a tempo o di logica 10-20. L'insieme deve restare sotto i 2 minuti.
+Ogni livello ha un file di una riga in `tests/livelli/mondo-NN/`, così Node li prova in parallelo: per un livello nuovo
+aggiungilo (se manca, un test lo segnala). Un livello normale richiede 3-15 secondi,
+uno grande e pieno di meccaniche a tempo fino a 30, uno di logica 1-10. L'insieme deve restare sotto i 2 minuti.
+
+Un livello sbagliato richiede più tempo di uno sano: prima di segnalare un problema la ricerca riprova distinguendo
+anche la velocità dell'eroe, per non confondere un passaggio che richiede la rincorsa con uno impossibile.

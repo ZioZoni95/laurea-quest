@@ -61,7 +61,7 @@ function stepButtons(world) {
 
 function isPressedDown(world, button) {
   if (overlaps(world.player, button)) return true;
-  return world.solids.some((solid) => isBlock(solid) && solid.active && overlaps(solid, button));
+  return world.solids.some((solid) => overlaps(solid, button) && solid.active && isBlock(solid));
 }
 
 function openDoors(world) {

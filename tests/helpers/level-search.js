@@ -12,6 +12,7 @@ import { beginLevel, createRun } from '../../src/core/run.js';
 import { createWorld, stepWorld } from '../../src/core/world.js';
 import { cloneRun, cloneWorld } from './clone-world.js';
 import { applyMove, formatSolution, parseSolution } from './moves.js';
+import { createPriorityQueue } from './priority-queue.js';
 
 const STEPS_PER_MOVE = 8;
 const BASE_MOVES = [
@@ -25,10 +26,12 @@ const BASE_MOVES = [
   { left: true, jump: true, pressJump: true },
 ].map((move) => ({ ...move, steps: STEPS_PER_MOVE }));
 const ENTER_PIPE = { down: true, steps: STEPS_PER_MOVE };
-const RESET_PUZZLE = { down: true, steps: 61 };
+export const RESET_PUZZLE = { down: true, steps: 61 };
 
 const CELL_SIZE = 24;
 const TIME_BUCKETS = 8;
+const SPEED_BUCKET = 200; // px/s: fermo o piano, di corsa verso destra, di corsa verso sinistra
+const SPEED_BUCKETS = 3;
 const CLOUD_REACH = 100;
 const TIMED_REACH = 200; // px entro cui conta a che punto del ciclo sono piattaforme e laser
 const DEFAULT_MAX_STATES = 250_000;
@@ -48,6 +51,11 @@ export function situationKey(world) {
   // In volo dal cannone conta anche la velocità orizzontale: dice dove si atterra.
   const cannon = isCannonFlight ? `v${Math.round(vx / 150)}` : loadingKey(cannonTimeLeft);
   return `${Math.round(x / CELL_SIZE)},${Math.round(y / CELL_SIZE)},${verticalPhase},${airJumpAvailable ? 1 : 0},${cannon}${devicesKey(world)}`;
+}
+
+/** Come situationKey, ma distingue anche chi va di corsa, in un verso o nell'altro. */
+export function preciseSituationKey(world) {
+  return `${situationKey(world)}/${Math.round(world.player.vx / SPEED_BUCKET)}`;
 }
 
 /** Dentro il cannone l'eroe è fermo: senza il tempo, aspettare sembrerebbe non avere effetto. */
@@ -142,35 +150,78 @@ export function movesFrom(world) {
  * solution (testo): nei livelli di logica si parte da ogni disposizione dei blocchi in cui la soluzione
  * si ferma, e i blocchi restano fermi.
  * isFragileBroken: come se le casse fragili fossero già rotte, cioè con i poteri.
+ *
+ * Per ogni situazione si prova un solo mondo, e di solito la velocità orizzontale non conta. In una rientranza,
+ * soprattutto in acqua, può invece decidere se si esce: un problema si segnala quindi solo se resta
+ * anche distinguendo le velocità. Farlo sempre moltiplicherebbe le situazioni di tutti i livelli sani.
  */
-export function exploreLevel(level, { maxStates = DEFAULT_MAX_STATES, solution = null, isFragileBroken = false } = {}) {
+export function exploreLevel(level, options = {}) {
+  const { maxStates = DEFAULT_MAX_STATES, solution = null, isFragileBroken = false } = options;
+  const exploration = visitSituations(level, situationKey, { maxStates, solution, isFragileBroken });
+  const isWithoutPowers = hasFragileCrates(level) && !isFragileBroken;
+  if (!hasProblems(exploration, isWithoutPowers)) return exploration;
+
+  const precise = visitSituations(level, preciseSituationKey, { maxStates: maxStates * SPEED_BUCKETS, solution, isFragileBroken });
+  const unreachable = exploration.unreachable.filter((pickup) => precise.unreachable.some(({ id }) => id === pickup.id));
+  // Una ricerca precisa rimasta a metà non basta a smentire i problemi già trovati.
+  if (precise.isTruncated && !exploration.isTruncated) return { ...exploration, unreachable };
+  return { ...precise, unreachable };
+}
+
+/** Senza poteri gli oggetti facoltativi dietro le casse fragili mancano sempre: li giudica checkReachability. */
+function hasProblems({ isGoalReachable, unreachable, deadEnds }, isWithoutPowers) {
+  const unexpected = isWithoutPowers ? unreachable.filter(isNeededWithoutPowers) : unreachable;
+  return !isGoalReachable || unexpected.length > 0 || deadEnds.length > 0;
+}
+
+export function hasFragileCrates(level) {
+  return level.rows.some((row) => row.includes('F'));
+}
+
+/** Pezzi di missione e chiavi non possono stare dietro le casse fragili. */
+export function isNeededWithoutPowers(pickup) {
+  return pickup.type === 'piece' || pickup.type === 'key';
+}
+
+function visitSituations(level, keyOf, { maxStates, solution, isFragileBroken }) {
   const missing = new Set(createWorld(level, createRun('occhiali')).pickups);
   const starts = solution ? settledWorlds(level, solution, missing) : [emptyWorld(createWorld(level, createRun('occhiali')))];
   if (isFragileBroken) starts.forEach(breakAllFragile);
   const nodes = starts.map(createNode);
-  const indexByKey = new Map(starts.map((world, index) => [situationKey(world), index]));
+  const indexByKey = new Map(starts.map((world, index) => [keyOf(world), index]));
   const goalNodes = new Set();
 
-  for (let index = 0; index < nodes.length && nodes.length < maxStates; index += 1) {
+  // Nei livelli di logica interessano solo traguardo e oggetti: trovati tutti, il resto non aggiunge niente.
+  const isAnswered = () => solution !== null && goalNodes.size > 0 && missing.size === 0;
+
+  // In quel caso conviene anche andare prima verso ciò che manca. Altrove si va in ordine di arrivo.
+  const queue = createPriorityQueue();
+  const enqueue = (index, world) => queue.add(index, solution === null ? 0 : distanceToMissing(world, missing));
+  nodes.forEach(({ world }, index) => enqueue(index, world));
+
+  for (let index = queue.take(); index !== null && nodes.length < maxStates && !isAnswered(); index = queue.take()) {
     const { world } = nodes[index];
     nodes[index].world = null; // libera memoria: le visite possono essere centinaia di migliaia
+    const hasLandedAfter = new Map(); // mossa → l'eroe ha toccato terra?
     for (const move of movesFrom(world)) {
+      if (isSameAsEarlierMove(world, move, hasLandedAfter)) continue;
       const next = cloneWorld(world);
       // Una partita nuova a ogni mossa: si scartano i percorsi con danni, non le vite finite.
       const run = createRun('occhiali');
-      applyExplorationMove(next, run, move, missing);
+      hasLandedAfter.set(move, applyExplorationMove(next, run, move, missing));
       if (run.stats.livesLost > 0) continue;
       if (solution && blocksKey(next) !== blocksKey(world)) continue;
       if (next.status === 'levelComplete') {
         goalNodes.add(index);
         continue;
       }
-      const key = situationKey(next);
+      const key = keyOf(next);
       let nextIndex = indexByKey.get(key);
       if (nextIndex === undefined) {
         nextIndex = nodes.length;
         indexByKey.set(key, nextIndex);
         nodes.push(createNode(next));
+        enqueue(nextIndex, next);
       }
       nodes[nextIndex].previous.push(index);
     }
@@ -184,9 +235,15 @@ export function exploreLevel(level, { maxStates = DEFAULT_MAX_STATES, solution =
     isTruncated,
     // Con i blocchi fermi un punto senza uscita non è una trappola: basta spostarli o tenere premuto Giù.
     deadEnds: isTruncated || goalNodes.size === 0 || solution ? [] : findDeadEnds(nodes),
-    distances: collectDistances(nodes, indexByKey),
+    distances: { keyOf, ...collectDistances(nodes, indexByKey) },
     situations: nodes.length,
   };
+}
+
+/** Distanza in mezze caselle dal più vicino degli oggetti da prendere oppure, se non ne mancano, dal traguardo. */
+function distanceToMissing({ player, goal }, missing) {
+  const targets = missing.size > 0 ? [...missing] : [goal];
+  return Math.min(...targets.map(({ x, y }) => Math.hypot(player.x - x, player.y - y))) / CELL_SIZE;
 }
 
 function breakAllFragile(world) {
@@ -224,15 +281,41 @@ function createNode(world) {
   return { world, position: positionKey(world), isOnGround: world.player.onGround, previous: [], distance: Infinity };
 }
 
+/**
+ * Senza nemici molte mosse danno per forza lo stesso risultato di una già provata: si saltano.
+ * - Tenere il salto conta solo mentre si sale, o se c'è un salto in attesa di toccare terra.
+ * - Premere il salto quando non si può saltare conta solo se si tocca terra durante la mossa. L'attesa
+ *   (HERO.jumpBufferTime) finisce prima della mossa, quindi non passa a quella dopo.
+ */
+function isSameAsEarlierMove(world, move, hasLandedAfter) {
+  if (!move.jump) return false;
+  const { player } = world;
+  const isHoldRelevant = player.cutJumpOnRelease || player.jumpBufferLeft > 0;
+  if (!move.pressJump) return !isHoldRelevant;
+
+  const canJumpNow = world.level.water || player.onGround || player.coyoteLeft > 0 || player.airJumpAvailable || player.cannonTimeLeft > 0;
+  if (canJumpNow) return false;
+  const similarMove = [...hasLandedAfter.keys()].find((earlier) => (
+    earlier.left === move.left && earlier.right === move.right && !earlier.down && Boolean(earlier.jump) === isHoldRelevant
+  ));
+  return similarMove !== undefined && !hasLandedAfter.get(similarMove);
+}
+
+/** Restituisce true se durante la mossa l'eroe ha toccato terra. */
 function applyExplorationMove(world, run, move, missing) {
   if (move === RESET_PUZZLE) {
     // Il secondo di attesa si salta: conta solo l'effetto finale.
     world.time += (move.steps - 1) * STEP_SECONDS;
     world.resetProgress = 0.999;
     stepWorld(world, run, { down: true });
-    return;
+    return world.player.onGround;
   }
-  applyMove(world, run, move, () => removeTouched(missing, world.player));
+  let hasLanded = false;
+  applyMove(world, run, move, () => {
+    hasLanded ||= world.player.onGround;
+    if (missing.size > 0) removeTouched(missing, world.player);
+  });
+  return hasLanded;
 }
 
 function removeTouched(pickups, hero) {
@@ -348,7 +431,7 @@ function searchWithBeam(level, distances, beamWidth) {
 
 function createCandidate(candidate, distances) {
   const { world, run } = candidate;
-  const key = situationKey(world);
+  const key = distances.keyOf(world);
   const exact = distances.bySituation.get(key) ?? Infinity;
   // Situazione mai vista senza nemici (per esempio un rimbalzo): vale la stima per posizione.
   const estimate = (distances.byPosition.get(positionKey(world)) ?? Infinity) + 3;

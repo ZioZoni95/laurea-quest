@@ -15,8 +15,9 @@ import { beginLevel, createRun } from '../../src/core/run.js';
 import { createWorld } from '../../src/core/world.js';
 import { cloneRun, cloneWorld } from './clone-world.js';
 import { conveyorUnder } from '../../src/core/conveyors.js';
-import { blockKey, movesFrom, situationKey } from './level-search.js';
+import { blockKey, movesFrom, preciseSituationKey, RESET_PUZZLE, situationKey } from './level-search.js';
 import { applyMove, formatSolution } from './moves.js';
+import { createPriorityQueue } from './priority-queue.js';
 
 const STAGE = /^(?:M(\d+)@(\d+)(?:,(\d+))?|E@(\d+),(\d+)|([DTaKi]))$/;
 const DEFAULT_MAX_STATES = 120_000;
@@ -26,15 +27,16 @@ const PUSH_PER_MOVE = 16;
 // Oltre 1 la ricerca è più veloce ma può trovare un percorso un po' più lungo.
 const ESTIMATE_WEIGHT = 1.5;
 
-/** Restituisce { solution } oppure { failedStage, situations }. */
+/** Restituisce { solution } oppure { failedStage }. */
 export function solvePuzzle(level, stagesText, { maxStates = DEFAULT_MAX_STATES } = {}) {
   const run = createRun('occhiali');
   beginLevel(run);
   let state = { world: createWorld(level, run), run, move: null, parent: null };
   for (const text of stagesText.split(/\s+/).filter(Boolean)) {
     const stage = parseStage(state.world, text);
-    const { reached, situations } = searchStage(state, stage, maxStates);
-    if (!reached) return { failedStage: text, situations };
+    // La chiave normale basta quasi sempre; quella precisa trova anche chi nei passaggi bassi riparte da fermo.
+    const reached = searchStage(state, stage, maxStates, situationKey) ?? searchStage(state, stage, maxStates, preciseSituationKey);
+    if (!reached) return { failedStage: text };
     state = reached;
   }
   return { solution: formatSolution(movesTo(state)) };
@@ -109,50 +111,43 @@ function isInCell(body, col, row) {
 
 /**
  * Prova per prime le situazioni più promettenti, nel livello vero con i nemici.
- * Gli altri blocchi non si devono muovere, a meno che non li porti un nastro.
+ * Gli altri blocchi non si devono muovere, a meno che non li porti un nastro. Restituisce lo stato
+ * raggiunto oppure null.
  */
-function searchStage(start, stage, maxStates) {
-  if (stage.isReached(start.world)) return { reached: start };
+function searchStage(start, stage, maxStates, keyOf) {
+  if (stage.isReached(start.world)) return start;
   const others = blocksOf(start.world).filter((block) => block.id !== stage.blockId);
-  const visited = new Set([situationKey(start.world)]);
+  const visited = new Set([keyOf(start.world)]);
   const queue = createPriorityQueue();
+  // La copia serve perché la ricerca cancella i mondi già visitati, e start può servire a una seconda ricerca.
   queue.add({ ...start, moveCount: 0 }, 0);
   for (let parent = queue.take(); parent && visited.size < maxStates; parent = queue.take()) {
     for (const move of movesFrom(parent.world)) {
+      if (move === RESET_PUZZLE && isResetLosingProgress(parent.world)) continue;
       const world = cloneWorld(parent.world);
       const run = cloneRun(parent.run);
       applyMove(world, run, move);
       if (run.stats.livesLost > start.run.stats.livesLost) continue;
       const state = { world, run, move, parent, moveCount: parent.moveCount + 1 };
-      if (stage.isReached(world)) return { reached: state };
-      const key = situationKey(world);
+      if (stage.isReached(world)) return state;
+      const key = keyOf(world);
       if (world.status !== 'playing' || visited.has(key) || others.some((block) => hasBeenPushed(world, block))) continue;
       visited.add(key);
       queue.add(state, state.moveCount + ESTIMATE_WEIGHT * stage.estimate(world));
     }
     parent.world = null; // per il percorso bastano le mosse
   }
-  return { reached: null, situations: visited.size };
+  return null;
+}
+
+/** Il ripristino serve a rimediare a una spinta sbagliata, non a rilasciare leve e chiavi delle tappe già fatte. */
+function isResetLosingProgress(world) {
+  return world.isLeverPulled || world.keys > 0;
 }
 
 function hasBeenPushed(world, blockAtStart) {
   const block = world.solids[blockAtStart.id];
   return blockKey(block) !== blockKey(blockAtStart) && conveyorUnder(world, block) === 0 && conveyorUnder(world, blockAtStart) === 0;
-}
-
-/** Coda per priorità intere: prende prima il valore più basso. */
-function createPriorityQueue() {
-  const buckets = [];
-  return {
-    add(item, priority) {
-      const index = Math.round(priority);
-      buckets[index] ??= [];
-      buckets[index].push(item);
-    },
-    take() {
-      return buckets.find((bucket) => bucket?.length > 0)?.shift() ?? null;
-    },
-  };
 }
 
 function movesTo(state) {

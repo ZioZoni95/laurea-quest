@@ -182,9 +182,11 @@ function fall(world, block) {
 /** Primo appoggio fra il fondo del blocco e nextBottom, oppure null. */
 function floorBelow(world, block, nextBottom) {
   const bottom = block.y + block.h;
-  const candidates = [];
   const row = Math.floor(nextBottom / TILE_SIZE);
-  if (isBlockFloor(tileAt(world, block.x / TILE_SIZE, row))) candidates.push(row * TILE_SIZE);
+  const tileFloorY = isBlockFloor(tileAt(world, block.x / TILE_SIZE, row)) ? row * TILE_SIZE : Infinity;
+  // Di solito il blocco è fermo sul terreno: nessun altro corpo può reggerlo più in alto di così.
+  if (tileFloorY <= bottom) return tileFloorY;
+  const candidates = [tileFloorY];
 
   const fallArea = { x: block.x, y: bottom, w: block.w, h: nextBottom - bottom };
   const bodies = [...obstaclesFor(world, block), world.player, ...world.enemies.filter((enemy) => enemy.alive)];
@@ -192,7 +194,8 @@ function floorBelow(world, block, nextBottom) {
     const isUnderneath = body.y >= bottom - 1 && overlapsColumn(fallArea, body) && body.y < nextBottom;
     if (isUnderneath) candidates.push(Math.max(bottom, body.y));
   }
-  return candidates.length > 0 ? Math.min(...candidates) : null;
+  const floorY = Math.min(...candidates);
+  return floorY === Infinity ? null : floorY;
 }
 
 function overlapsColumn(area, body) {

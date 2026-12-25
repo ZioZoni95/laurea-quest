@@ -1,6 +1,7 @@
 // Coerenza fra mondi, livelli e missioni.
 
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { BONUS_LEVELS, firstLevelIndexOf, levelById, levelLabel, LEVELS } from '../src/data/levels.js';
 import { pieceForLevel, pieceIdsOf, placeOfPiece, QUESTS } from '../src/data/quests.js';
@@ -82,4 +83,13 @@ test('ogni missione ha il suo personaggio, unico', () => {
 
 test('nella prima metà del gioco si trovano abbastanza vite', () => {
   assert.ok(LEVELS.filter((level) => countChar(level, 'h') > 0).length >= 4);
+});
+
+test('ogni livello ha il suo file di prove in tests/livelli', () => {
+  const directory = new URL('./livelli/', import.meta.url);
+  const tested = readdirSync(directory, { recursive: true })
+    .filter((path) => path.endsWith('.test.js'))
+    .map((path) => readFileSync(new URL(path, directory), 'utf8').match(/testLevel\('(.+)'\)/)?.[1]);
+  const expected = [...LEVELS, ...BONUS_LEVELS].map((level) => level.id);
+  assert.deepEqual(tested.sort(), expected.sort());
 });

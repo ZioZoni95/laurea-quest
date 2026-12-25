@@ -10,7 +10,7 @@ const SOLID_TILES = '#C1234<>';
 const FIXED_TILES = `${SOLID_TILES}=V`;
 const ONE_WAY_TILE = '=';
 const LAVA_TILE = 'V';
-const FULL_SOLID_TYPES = ['block', 'slidingBlock', 'door', 'lock', 'toggleWall', 'fragile'];
+const FULL_SOLID_TYPES = new Set(['block', 'slidingBlock', 'door', 'lock', 'toggleWall', 'fragile']);
 // Evita che un corpo appoggiato esattamente a un bordo conti come sovrapposto.
 const EDGE_MARGIN = 0.001;
 
@@ -41,7 +41,7 @@ export function isLavaAt(world, x, y) {
 }
 
 function isFullSolid(solid) {
-  return solid.active && FULL_SOLID_TYPES.includes(solid.type);
+  return solid.active && FULL_SOLID_TYPES.has(solid.type);
 }
 
 export function overlaps(a, b) {
@@ -66,7 +66,7 @@ export function isAreaFree(world, area) {
       if (isSolidTile(tileAt(world, col, row))) return false;
     }
   }
-  return !world.solids.some((solid) => isFullSolid(solid) && penetrates(area, solid));
+  return !world.solids.some((solid) => penetrates(area, solid) && isFullSolid(solid));
 }
 
 /** Corpo mobile su cui il corpo è appoggiato, oppure null. */
@@ -108,7 +108,7 @@ function stopAtTile(world, body, movingRight) {
 function stopAtSolid(world, body, movingRight) {
   let isStopped = false;
   for (const solid of world.solids) {
-    if (!isFullSolid(solid) || !penetrates(body, solid)) continue;
+    if (!penetrates(body, solid) || !isFullSolid(solid)) continue;
     body.x = movingRight ? solid.x - body.w : solid.x + solid.w;
     isStopped = true;
   }
@@ -186,7 +186,7 @@ function tileCeilingY(world, body) {
 function solidCeilingY(world, body, previousTop) {
   let ceilingY = -Infinity;
   for (const solid of world.solids) {
-    if (!isFullSolid(solid) || !overlapsInX(body, solid)) continue;
+    if (!overlapsInX(body, solid) || !isFullSolid(solid)) continue;
     const solidBottom = solid.y + solid.h;
     const cameFromBelow = previousTop >= solidBottom - EDGE_MARGIN;
     if (cameFromBelow && body.y < solidBottom) ceilingY = Math.max(ceilingY, solidBottom);

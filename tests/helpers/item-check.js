@@ -1,8 +1,6 @@
 // Oggetti irraggiungibili e punti senza uscita, tenendo conto delle casse fragili.
 
-import { exploreLevel } from './level-search.js';
-
-const NEEDED_WITHOUT_POWERS = ['piece', 'key'];
+import { exploreLevel, hasFragileCrates, isNeededWithoutPowers } from './level-search.js';
 
 /**
  * Dietro le casse fragili può stare solo roba facoltativa: pezzi di missione e chiavi devono essere
@@ -11,13 +9,12 @@ const NEEDED_WITHOUT_POWERS = ['piece', 'key'];
  */
 export function checkReachability(level, exploration, solution = null) {
   const { unreachable, deadEnds } = exploration;
-  const hasFragile = level.rows.some((row) => row.includes('F'));
-  if (!hasFragile) return { missingItems: unreachable, deadEnds };
+  if (!hasFragileCrates(level)) return { missingItems: unreachable, deadEnds };
 
   const withPowers = exploreLevel(level, { solution, isFragileBroken: true });
   const isMissingEvenWithPowers = (pickup) => withPowers.unreachable.some(({ id }) => id === pickup.id);
   return {
-    missingItems: unreachable.filter((pickup) => NEEDED_WITHOUT_POWERS.includes(pickup.type) || isMissingEvenWithPowers(pickup)),
+    missingItems: unreachable.filter((pickup) => isNeededWithoutPowers(pickup) || isMissingEvenWithPowers(pickup)),
     deadEnds: deadEnds.length > 0 ? deadEnds : withPowers.deadEnds,
   };
 }

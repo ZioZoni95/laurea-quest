@@ -1,5 +1,8 @@
 # Laurea Quest – Analisi e architettura
 
+> Descrive la **prima versione** e resta come base. Dove `04-analisi-mondi.md` o
+> `06-analisi-villaggio-poteri.md` dicono altro (salvataggi, avvio, barra di gioco), valgono loro.
+
 ## Scelte e compromessi
 - **Canvas 2D + moduli ES, senza framework.** Il gioco è piccolo e non serve un motore
   come Phaser: meno cose da aggiornare. Compromesso: collisioni e animazioni sono nostre.

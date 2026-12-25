@@ -171,6 +171,7 @@ export const MOVING_PLATFORM = {
   verticalRange: 3 * TILE_SIZE,
 };
 
+// fadeTime deve bastare a una persona per spingere un blocco da una nuvola alla casella dopo (circa 0,68 s).
 export const CLOUD = { width: TILE_SIZE, height: 20, fadeTime: 0.7, returnTime: 2 };
 
 // "x" e "y" restano insieme per un attimo a ogni scambio, per dare il tempo di passare.

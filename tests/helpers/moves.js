@@ -53,15 +53,11 @@ function formatMove({ left, right, down, jump, pressJump, throwFlower, steps }) 
 
 /** Esegue la mossa con la vera stepWorld. onStep riceve il mondo dopo ogni passo. */
 export function applyMove(world, run, move, onStep = () => {}) {
+  const held = { left: Boolean(move.left), right: Boolean(move.right), down: Boolean(move.down), jump: Boolean(move.jump) };
+  const firstInput = { ...held, jumpPressed: Boolean(move.pressJump), throwPressed: Boolean(move.throwFlower) };
+  const nextInput = { ...held, jumpPressed: false, throwPressed: false };
   for (let step = 0; step < move.steps && world.status === 'playing'; step += 1) {
-    stepWorld(world, run, {
-      left: Boolean(move.left),
-      right: Boolean(move.right),
-      down: Boolean(move.down),
-      jump: Boolean(move.jump),
-      jumpPressed: Boolean(move.pressJump) && step === 0,
-      throwPressed: Boolean(move.throwFlower) && step === 0,
-    });
+    stepWorld(world, run, step === 0 ? firstInput : nextInput);
     onStep(world);
   }
 }

@@ -1,0 +1,4 @@
+# Posta aerea, consegna fragile. Formato in tests/helpers/moves.js.
+R176 RJ8 R8 .16 LJ8 Rj8 LJ8 Rj8 L8 R8 .J8 Lj8 .16 L8 .8 R8 L8 R280 RJ8 R24 RJ8 Lj8 RJ16 R8 .8 R112
+RJ8 R664 RJ8 Lj8 L8 .8 L200 .J8 L8 .8 L16 LJ8 Rj8 .J8 Rj8 R64 RJ16 L8 .8 R8 L16 R296 RJ8 R96 RJ8 R32
+RJ16 L8 R176
