@@ -281,9 +281,9 @@ button.menu-continue { font-size: 1.1em; }
 .quest-marked.is-ready .quest-mark { background: var(--orange); }
 .quest-layer { position: absolute; inset: 0; width: 100%; height: 100%; }
 .quest-layer.is-missing, .piece-icon.is-missing .sprite { filter: brightness(0) invert(0.55) sepia(1) hue-rotate(190deg); opacity: 0.45; }
-.piece-icon { display: inline-grid; place-items: center; }
-.piece-icon { width: 1.9em; height: 1.9em; }
-.piece-icon .sprite { max-width: 100%; max-height: 100%; width: 100%; height: 100%; }
+/* La griglia ha misure fisse: con righe automatiche i pezzi alti e stretti uscivano dal riquadro. */
+.piece-icon { width: 1.9em; height: 1.9em; display: inline-grid; grid-template: 100% / 100%; }
+.piece-icon .sprite { width: 100%; height: 100%; object-fit: contain; }
 
 /* ---- Partite salvate ---- */
 

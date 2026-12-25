@@ -9,8 +9,9 @@ oggetti rotti in tre pezzi.
 
 | | |
 |---|---|
-| ![Corsa al tramonto fra piattaforme e pipistrelli](docs/media/corsa.gif) | ![Nuotata nell'abisso marino](docs/media/abisso.gif) |
-| ![Battaglia con il Generale Orsacchiotto](docs/media/boss.gif) | ![Il villaggio in festa](docs/media/villaggio.gif) |
+| ![Corsa fra i crateri delle Terre di lava](docs/media/lava.gif) | ![Salti a gravità ridotta sulla Stazione spaziale](docs/media/spazio.gif) |
+| ![Volo da un cannone all'altro nel Circo dei sogni](docs/media/circo.gif) | ![Laser e robot nel Ciber-ateneo](docs/media/ciber.gif) |
+| ![Battaglia con il Drago Burocrate](docs/media/boss.gif) | ![Il villaggio in festa](docs/media/villaggio.gif) |
 
 | Mappa dei mondi | Missioni |
 |---|---|
