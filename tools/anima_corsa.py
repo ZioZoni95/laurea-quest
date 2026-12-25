@@ -2,17 +2,16 @@
 """Ricava i 6 fotogrammi di corsa degli eroi (assets/hero-*-corsa1..6.png).
 
 Uso:          python3 tools/anima_corsa.py
-Dipendenze:   Pillow, numpy, scipy
+Dipendenze:   Pillow, numpy
 
-Busto, braccia e testa sono quelli di hero-*-run1.png; le gambe sono ridisegnate fase per
-fase e le scarpe sono ritagliate dallo stesso sprite. Non servono i poster originali.
+Busto, braccia e testa sono quelli di hero-*-run1.png; gambe e scarpe sono ridisegnate
+fase per fase. Non servono i poster originali.
 """
 import math
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
-from scipy import ndimage
+from PIL import Image, ImageDraw, ImageFilter
 
 from genera_elenco_sprite import write_sprite_index
 
@@ -24,14 +23,12 @@ HEROES = {
     "occhiali": {
         # Parte di run1 da conservare: tutto cio' che sta sopra le gambe.
         "torso": [(0, 0), (144, 0), (144, 88), (100, 90), (96, 95), (66, 95), (62, 86), (46, 84), (0, 80)],
-        "shoe": (100, 100, 134, 123),
         "hip": (80, 89),
         "cloth": (34, 48, 98, 255),
         "light": (54, 72, 132, 255),
     },
     "ricci": {
         "torso": [(0, 0), (107, 0), (107, 90), (72, 93), (40, 93), (30, 86), (0, 82)],
-        "shoe": (70, 103, 107, 126),
         "hip": (54, 90),
         "cloth": (36, 33, 40, 255),
         "light": (62, 58, 68, 255),
@@ -45,20 +42,35 @@ BOB = [1, 2, -1, 1, 2, -1]  # il busto scende all'appoggio e sale nella spinta
 THIGH = 16
 SHIN = 15
 ANKLE_HEIGHT = 8
+SHOE = [
+    "..wwwwww..........",
+    ".wwwwwwww.........",
+    "wwwwwwwwwlwl......",
+    "wwgwwwwwwwwwwww...",
+    "wgwwwwwwwwwwwwwww.",
+    "wwwwwwwwwwwwwwwwww",
+    "ssssssssssssssssss",
+    "sssssssssssssssss.",
+]
+SHOE_COLOURS = {
+    ".": (0, 0, 0, 0),
+    "w": (244, 240, 232, 255),
+    "g": (190, 190, 204, 255),
+    "l": (120, 124, 150, 255),
+    "s": (146, 150, 172, 255),
+}
 
 
-def cut_shoe(sprite, box):
-    """La scarpa e' la macchia chiara piu' grande del riquadro, con un contorno scuro."""
-    pixels = np.asarray(sprite.crop(box)).copy()
-    light = (pixels[..., :3].mean(axis=2) > 105) & (pixels[..., 3] > 0)
-    labels, count = ndimage.label(light, structure=np.ones((3, 3)))
-    largest = 1 + int(np.argmax(ndimage.sum(light, labels, range(1, count + 1))))
-    body = ndimage.binary_fill_holes(ndimage.binary_closing(labels == largest, iterations=2))
-    ring = ndimage.binary_dilation(body, iterations=2) & ~body
-    pixels[~(body | ring), 3] = 0
-    pixels[ring] = OUTLINE
-    shoe = Image.fromarray(pixels, "RGBA")
-    return shoe.crop(shoe.getbbox())
+def draw_shoe():
+    """Scarpa di profilo con la punta a destra: tallone alto, punta bassa e suola grigia."""
+    pixels = np.array([[SHOE_COLOURS[key] for key in row] for row in SHOE], dtype=np.uint8)
+    shoe = Image.new("RGBA", (pixels.shape[1] + 4, pixels.shape[0] + 4))
+    shoe.paste(Image.fromarray(pixels, "RGBA"), (2, 2))
+    ring = shoe.getchannel("A").filter(ImageFilter.MaxFilter(5))
+    outlined = Image.new("RGBA", shoe.size)
+    outlined.paste(OUTLINE, (0, 0), ring)
+    outlined.alpha_composite(shoe)
+    return outlined
 
 
 def knee_of(hip, ankle):
@@ -101,20 +113,20 @@ def draw_leg(frame, spec, shoe, hip, ground, step, shade):
     draw.line([(x + 3, y - 1) for x, y in points], fill=light, width=2)
 
     turned = shoe.rotate(turn, resample=Image.NEAREST, expand=True)
+    turned = turned.crop(turned.getbbox())
     if shade < 1:
         dimmed = np.asarray(turned).astype(float)
         dimmed[..., :3] *= shade
         turned = Image.fromarray(dimmed.astype(np.uint8), "RGBA")
     # La caviglia sta sopra al tallone, quindi la scarpa sporge in avanti.
     x = round(ankle[0] + 4 - turned.width / 2)
-    y = round(min(ankle[1] + 2 - turned.height / 2, ground - lift - turned.height))
+    y = round(min(ankle[1] + 4 - turned.height / 2, ground + 1 - lift - turned.height))
     frame.alpha_composite(turned, (x, y))
 
 
 def run_frames(hero, spec):
     run = Image.open(ASSETS_DIR / f"hero-{hero}-run1.png").convert("RGBA")
-    shoe = cut_shoe(run, spec["shoe"])
-    shoe = shoe.resize((round(shoe.width * 0.9), round(shoe.height * 0.9)), Image.NEAREST)
+    shoe = draw_shoe()
 
     mask = Image.new("L", run.size, 0)
     ImageDraw.Draw(mask).polygon(spec["torso"], fill=255)
