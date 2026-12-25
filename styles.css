@@ -587,10 +587,10 @@ input[type="range"]:focus { outline: 0.2em solid #fff; outline-offset: 0.1em; }
   -webkit-user-select: text;
 }
 .name-input::placeholder { color: #7583c4; }
-.name-grid { display: grid; grid-template-columns: repeat(13, 3em); gap: 0.5em; }
+.name-grid { display: grid; grid-template-columns: repeat(10, 3.6em); gap: 0.4em; }
 .key { --edge: 0.12em; min-height: 2.7em; padding: 0; }
 .key:focus { outline-offset: 0.1em; }
-.key-ok { background: var(--green); }
+.key-ok { grid-column: span 2; background: var(--green); }
 
 /* ---- Barra di gioco ---- */
 

@@ -4,7 +4,11 @@
 import { button, element } from './dom.js';
 import { MAX_NAME_LENGTH, cleanName } from './storage.js';
 
-const GRID_ROWS = ['ABCDEFGHIJKLM', 'NOPQRSTUVWXYZ', '0123456789'];
+// Disposizione QWERTY a dieci colonne: Cancella chiude la terza riga, Spazio e OK la quarta.
+const NUMBER_ROW = '1234567890';
+const TOP_ROW = 'QWERTYUIOP';
+const MIDDLE_ROW = 'ASDFGHJKL';
+const BOTTOM_ROW = 'ZXCVBNM';
 
 /** `preferGrid`: parte dalla griglia, senza aprire la tastiera del telefono. */
 export function createNameEntry({ initialName, preferGrid, onSave, onCancel }) {
@@ -30,15 +34,19 @@ export function createNameEntry({ initialName, preferGrid, onSave, onCancel }) {
   const append = (character) => { input.value = (input.value + character).slice(0, MAX_NAME_LENGTH); };
   const deleteLast = () => { input.value = input.value.slice(0, -1); };
 
-  const letterKeys = GRID_ROWS.flatMap((row) => [...row]).map((letter) =>
-    button(letter, () => append(letter), 'key'));
-  const [firstKey] = letterKeys;
+  const characterKeys = (row) => [...row].map((character) =>
+    button(character, () => append(character), 'key'));
+  const topKeys = characterKeys(TOP_ROW);
+  const [firstKey] = topKeys;
   const spaceKey = button('␣', () => append(' '), 'key');
   const deleteKey = button('⌫', deleteLast, 'key');
   spaceKey.setAttribute('aria-label', 'Spazio');
   deleteKey.setAttribute('aria-label', 'Cancella');
   const grid = element('div', { className: 'name-grid' }, [
-    ...letterKeys, spaceKey, deleteKey, button('OK', save, 'key key-ok'),
+    ...characterKeys(NUMBER_ROW),
+    ...topKeys,
+    ...characterKeys(MIDDLE_ROW), deleteKey,
+    ...characterKeys(BOTTOM_ROW), spaceKey, button('OK', save, 'key key-ok'),
   ]);
 
   // Nel campo di testo i comandi di gioco sono sospesi: questi tasti vanno gestiti qui.
